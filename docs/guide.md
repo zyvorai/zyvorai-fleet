@@ -172,10 +172,10 @@ The wider platform relationships, as Fleet sees them:
 | **Zyvor Relay** | Durable operational action/ack/verify workflow | Optional action bus |
 | **PacketWolf** | eBPF network intelligence | Optional network health/policy evidence |
 | **Argus** | Application assurance | Optional post-rollout verification |
-| **Forge** | GPU/inference operations | Optional edge AI plane |
+| **Zynera** | GPU/inference operations | Optional edge AI plane |
 | **HyperCluster** | Kubernetes cluster lifecycle | Fleet can coordinate site-level promotion |
 | **IronWolf** | Bare-metal lifecycle | Fleet can represent/target the resulting sites |
-| **Zeus OS / Machina** | VM operations | Fleet handles cross-site desired-state rollout |
+| **Zyrion / Machina** | VM operations | Fleet handles cross-site desired-state rollout |
 
 Fleet intentionally does **not** reimplement Nodra's device/event data plane or Fabric's private-cloud VM control plane.
 

@@ -10,9 +10,11 @@ decided to adopt it. Already decided?
 
 ## Licensing & cost
 
-**Do I need a license?** Yes. Running it requires a commercial
-license from Zyvor AI Labs (sales@zyvor.dev,
-https://zyvor.dev/buy; a 30-day trial key is available). Notices must be
+**Do I need a license?** Not for free use. The
+[Fleet Free Use Addendum](https://github.com/zyvorai/zyvorai-fleet/blob/main/FREE-USE-ADDENDUM.md) lets you evaluate
+it for 60 days on any number of nodes (no production use), and run it for your
+own internal operations on up to 3 nodes, production included. Other use needs a
+commercial license from Zyvor AI Labs (sales@zyvor.dev, https://zyvor.dev/buy). Notices must be
 preserved (see [`NOTICE`](https://github.com/zyvorai/fleet/blob/main/NOTICE)). See the README's
 [License](https://github.com/zyvorai/fleet#license) section.
 

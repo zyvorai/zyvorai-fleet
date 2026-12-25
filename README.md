@@ -45,7 +45,7 @@ export ZYVOR_FLEET_ENROLLMENT_TOKEN='zf_enroll_demo-local-only'
   --labels class=factory,tier=production
 ```
 
-Compose demo (control plane and two simulated sites): `docker compose up --build`. Guided walkthrough: [docs/TUTORIAL.md](docs/TUTORIAL.md). CLI: [guide](docs/guide.md#cli).
+Compose demo (control plane and two simulated sites): `docker compose up --build`. Guided walkthrough: [docs/TUTORIAL.md](docs/TUTORIAL.md). CLI: [`fleetctl` walkthrough](docs/TUTORIAL.md#9-the-same-workflow-from-fleetctl).
 
 ## What you get
 
@@ -60,7 +60,7 @@ Compose demo (control plane and two simulated sites): `docker compose up --build
 
 ## Maturity
 
-> **Maturity (honest):** v0.3 is a serious single-writer release. A transactional HA storage adapter is a **future** milestone ([docs/PRODUCT_PLAN.md](docs/PRODUCT_PLAN.md)), alongside signed artifacts, agent OTA, and air-gap OCI bundles — not present yet. Device Agent and OTA contract surfaces are real (see below). Nodra relationship remains architectural — no code integration in this repository today.
+Fleet is a single-writer control plane. A transactional HA storage adapter, signed artifacts, agent OTA and air-gap OCI bundles are **not present yet** ([product plan](docs/PRODUCT_PLAN.md)). OTA assignment and events endpoints exist, and the agent can merge hardware metadata from [Device Agent](https://github.com/zyvorai/zyvor-device-agent) with `-device-agent-url`. There is no code integration with Nodra in this repository. Rollout controls listed under Unreleased in the [CHANGELOG](CHANGELOG.md) are on `main`, not in a release.
 
 ## Documentation
 

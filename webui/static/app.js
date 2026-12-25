@@ -52,7 +52,7 @@
   };
 
   function logo() {
-    return '<span class="brand-logo"><svg class="brand-z" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M2 2h14L6.6 16H16"/></svg><span class="brand-wordmark">zyvor</span></span>';
+    return '<span class="brand-logo"><svg class="brand-z" viewBox="0 0 112 112" aria-hidden="true"><rect width="112" height="112" rx="25" style="fill:#0b0f19;stroke:none"/><path d="M27 29h56v14L47 69h36v14H25V69l36-26H27z" style="fill:#fff;stroke:none"/><rect x="77" y="22" width="15" height="15" rx="3" style="fill:#ff6a1a;stroke:none"/></svg><span class="brand-wordmark">zyvor</span></span>';
   }
   function sidebarCollapsed() { return localStorage.getItem(SIDEBAR_KEY) === '1'; }
 

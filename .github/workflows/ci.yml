@@ -16,7 +16,7 @@ jobs:
       matrix:
         # go.mod requires 1.27.4, so a 1.26.x leg would only auto-switch
         # toolchains; test the pinned floor and the newest stable instead.
-        go: ["1.27.4", "stable"]
+        go: ["1.27.5", "stable"]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7

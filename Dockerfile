@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.7
-FROM golang:1.27-alpine3.24 AS build
+FROM golang:1.27-alpine3.25 AS build
 WORKDIR /src
 COPY go.mod ./
 COPY cmd ./cmd

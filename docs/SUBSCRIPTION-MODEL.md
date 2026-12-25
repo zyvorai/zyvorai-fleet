@@ -1,6 +1,6 @@
 # Zyvor Fleet: support subscriptions
 
-Zyvor Fleet is source-available software. A commercial license is required to run it (sales@zyvor.dev); a 30-day trial key is how to evaluate.
+Zyvor Fleet is source-available software. It is free to evaluate for 60 days (no production use), and free for your own internal operations on up to 3 nodes, production included, under the [Free Use Addendum](../FREE-USE-ADDENDUM.md). Other use needs a commercial license (sales@zyvor.dev).
 
 Teams that want supported releases and defined response targets can buy an annual **support subscription** from Zyvor.
 

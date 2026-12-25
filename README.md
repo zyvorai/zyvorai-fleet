@@ -10,6 +10,8 @@
 
 </div>
 
+<p align="center"><b>Lose the WAN, keep the site running.</b></p>
+
 ![The control plane declares; each site keeps going](docs/ux/readme-how-it-works.jpg)
 
 Offline-first edge fleet control plane for Linux, Kubernetes, containers and virtual machines. The control plane declares what should run. A small `fleet-agent` pulls that desired state, caches the complete revision locally, and keeps reconciling it when the WAN disappears, with no arbitrary remote shell.
@@ -49,14 +51,54 @@ Compose demo (control plane and two simulated sites): `docker compose up --build
 
 ## What you get
 
-| Feature | What it does |
-|---|---|
-| **Offline autonomy** | The agent caches the whole desired revision (`0600`), keeps reconciling through WAN loss and replays queued events. |
-| **Pull-based agents** | No inbound management port on the site and no generic server-triggered shell. |
-| **Typed adapters** | `systemd`, `container` (Docker/Podman), `k3s` and opt-in `qemu`. [Adapters](docs/RUNTIME_ADAPTERS.md) |
-| **Wave rollouts** | Approval, windows, canary waves, failure budgets, pause, abort, retry and rollback; site cordons. |
-| **Access and audit** | RBAC, scoped API tokens, HMAC-signed webhooks and a bounded mutation audit trail. |
-| **Console and metrics** | Embedded console with no CDN, `fleetctl`, Prometheus `/metrics`; OTA assignment and events endpoints. |
+<table>
+<tr>
+<td width="33%" valign="top">
+
+**Offline autonomy**
+
+The agent caches the whole desired revision (`0600`), keeps reconciling through WAN loss and replays queued events.
+
+</td>
+<td width="33%" valign="top">
+
+**Pull-based agents**
+
+No inbound management port on the site and no generic server-triggered shell.
+
+</td>
+<td width="33%" valign="top">
+
+**Typed adapters**
+
+`systemd`, `container` (Docker/Podman), `k3s` and opt-in `qemu`. [Adapters](docs/RUNTIME_ADAPTERS.md)
+
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
+
+**Wave rollouts**
+
+Approval, windows, canary waves, failure budgets, pause, abort, retry and rollback; site cordons.
+
+</td>
+<td width="33%" valign="top">
+
+**Access and audit**
+
+RBAC, scoped API tokens, HMAC-signed webhooks and a bounded mutation audit trail.
+
+</td>
+<td width="33%" valign="top">
+
+**Console and metrics**
+
+Embedded console with no CDN, `fleetctl`, Prometheus `/metrics`; OTA assignment and events endpoints.
+
+</td>
+</tr>
+</table>
 
 ## Maturity
 

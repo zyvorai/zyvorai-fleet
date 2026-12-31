@@ -51,6 +51,8 @@ It starts one control plane and two demo agents.
 
 ## Kubernetes
 
+The default image in the chart and manifests, `ghcr.io/zyvorai/fleet:0.3.0`, is not publicly pullable. Build it from this repository (`docker build -t <registry>/fleet:0.3.0 .`), push it, and set `image.repository` and `image.tag` (Helm) or `image:` in `deploy/kubernetes/deployment.yaml`.
+
 ### Helm
 
 Recommended:

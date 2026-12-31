@@ -1,3 +1,4 @@
+# A local demo with public demo credentials, so the port is published on loopback only.
 services:
   control-plane:
     build: .
@@ -7,7 +8,7 @@ services:
       ZYVOR_FLEET_ADMIN_PASSWORD: zyvor-fleet-demo
       ZYVOR_FLEET_SESSION_SECRET: local-demo-session-secret-change-me-1234567890
     ports:
-      - "8080:8080"
+      - "${FLEET_BIND:-127.0.0.1}:8080:8080"
     volumes:
       - fleet-data:/var/lib/zyvor-fleet
     healthcheck:

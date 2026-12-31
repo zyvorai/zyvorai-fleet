@@ -5,7 +5,7 @@
 # Zyvor Fleet — Remote deployment (SSH + rsync)
 #
 # Profiles:
-#   default     Sync → ensure Go → build on remote → install → start demo service
+#   default     Sync → ensure Go → build on remote → install → start the service
 #   --quick     Rsync + remote build only (skip system Go install if present)
 #   --quick --build-local   Rsync pre-built Linux binaries (build locally first)
 #
@@ -50,7 +50,7 @@ Usage:
   \$0 user@host [options]
 
 Profiles:
-  (default)                 Full remote build + Go toolchain if needed + systemd demo unit
+  (default)                 Full remote build + Go toolchain if needed + systemd unit
   --quick                   Rsync + go build on remote (skip toolchain install when Go exists)
   --quick --build-local     Install locally built Linux binaries (Linux build host required)
 
@@ -248,8 +248,8 @@ PROBE
     esac
 }
 
-# Install or patch the systemd unit. New installs get a demo unit; existing
-# units only get the listen address updated so secrets/state survive redeploys.
+# Install or patch the systemd unit. New installs get a generated admin
+# password and session secret; existing units only get the listen address updated so secrets/state survive redeploys.
 remote_install_service() {
     _ssh env FLEET_PORT="${FLEET_PORT}" REMOTE_STAGING="${REMOTE_DIR}" bash <<'REMOTE'
 set -euo pipefail
@@ -278,19 +278,24 @@ ensure_env() {
       printf 'ZYVOR_FLEET_LISTEN=%s\n' "$ADDR" | $SUDO tee -a "${ENV_FILE}" >/dev/null
     fi
     $SUDO chmod 0600 "${ENV_FILE}"
+    if $SUDO grep -qE '^ZYVOR_FLEET_ADMIN_PASSWORD=zyvor-fleet-demo$' "${ENV_FILE}"; then
+      echo "WARNING: this install still uses the published demo admin password."
+      echo "         Changing ${ENV_FILE} does not change an existing account; change it in Fleet."
+    fi
     return 0
   fi
   SECRET="$(openssl rand -base64 48 | tr -d '\n')"
+  PASSWORD="$(openssl rand -hex 18)"
   $SUDO tee "${ENV_FILE}" >/dev/null <<EOF
 ZYVOR_FLEET_LISTEN=${ADDR}
 ZYVOR_FLEET_ADMIN_EMAIL=admin@zyvor.local
-ZYVOR_FLEET_ADMIN_PASSWORD=zyvor-fleet-demo
+ZYVOR_FLEET_ADMIN_PASSWORD=${PASSWORD}
 ZYVOR_FLEET_SESSION_SECRET=${SECRET}
-ZYVOR_FLEET_DEMO=1
+ZYVOR_FLEET_DEMO=0
 ZYVOR_FLEET_DATA=${DATA_DIR}/state.json
 EOF
   $SUDO chmod 0600 "${ENV_FILE}"
-  echo "Wrote demo env: ${ENV_FILE}"
+  echo "Wrote env with a generated admin password: ${ENV_FILE}"
 }
 
 patch_unit_listen() {
@@ -328,7 +333,7 @@ User=zyvor-fleet
 Group=zyvor-fleet
 EnvironmentFile=${ENV_FILE}
 Environment=ZYVOR_FLEET_LISTEN=${ADDR}
-ExecStart=/usr/local/bin/fleetd --demo --listen ${ADDR} --data ${DATA_DIR}/state.json
+ExecStart=/usr/local/bin/fleetd --listen ${ADDR} --data ${DATA_DIR}/state.json
 Restart=on-failure
 RestartSec=3
 NoNewPrivileges=true
@@ -590,7 +595,7 @@ verify_remote() {
         if curl -fsS --connect-timeout 2 "$url" >/dev/null 2>&1; then
             ok "Healthy at ${url}"
             info "UI: http://${TARGET_HOST}:${FLEET_PORT}/"
-            info "Login: admin@zyvor.local / zyvor-fleet-demo"
+            info "Login: admin@zyvor.local; password: ssh ${TARGET_USER}@${TARGET_HOST} sudo sed -n 's/^ZYVOR_FLEET_ADMIN_PASSWORD=//p' /etc/zyvor-fleet/fleet.env"
             step_end
             return 0
         fi

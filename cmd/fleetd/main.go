@@ -63,7 +63,12 @@ func main() {
 	if *demo {
 		token, err := ensureDemoEnrollment(st)
 		fatalIf(logger, err)
-		logger.Warn("DEMO MODE enabled", "admin", adminEmail, "password", adminPassword, "enrollment_token", token)
+		// An operator-supplied password is never logged; only the published demo default is named.
+		signIn := "value of ZYVOR_FLEET_ADMIN_PASSWORD"
+		if os.Getenv("ZYVOR_FLEET_ADMIN_PASSWORD") == "" {
+			signIn = "zyvor-fleet-demo"
+		}
+		logger.Warn("DEMO MODE enabled", "admin", adminEmail, "sign_in_with", signIn, "enrollment_token", token)
 	}
 
 	h := server.New(st, sessions, server.Config{SecureCookies: (*tlsCert != "" && *tlsKey != "") || os.Getenv("ZYVOR_FLEET_SECURE_COOKIES") == "1", Logger: logger}).Handler()

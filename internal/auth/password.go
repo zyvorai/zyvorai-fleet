@@ -4,12 +4,11 @@
 package auth
 
 import (
-	"crypto/hmac"
+	"crypto/pbkdf2"
 	"crypto/rand"
 	"crypto/sha256"
 	"crypto/subtle"
 	"encoding/base64"
-	"encoding/binary"
 	"errors"
 	"fmt"
 	"strconv"
@@ -17,6 +16,9 @@ import (
 )
 
 const DefaultIterations = 120000
+
+// maxHashBytes bounds the salt and key of a stored hash (HashPassword writes 16 and 32).
+const maxHashBytes = 1024
 
 func HashPassword(password string) (string, error) {
 	if len(password) < 10 {
@@ -26,7 +28,10 @@ func HashPassword(password string) (string, error) {
 	if _, err := rand.Read(salt); err != nil {
 		return "", err
 	}
-	dk := pbkdf2SHA256([]byte(password), salt, DefaultIterations, 32)
+	dk, err := pbkdf2.Key(sha256.New, password, salt, DefaultIterations, 32)
+	if err != nil {
+		return "", err
+	}
 	return fmt.Sprintf("pbkdf2_sha256$%d$%s$%s", DefaultIterations, base64.RawStdEncoding.EncodeToString(salt), base64.RawStdEncoding.EncodeToString(dk)), nil
 }
 
@@ -41,34 +46,12 @@ func VerifyPassword(encoded, password string) bool {
 	}
 	salt, err1 := base64.RawStdEncoding.DecodeString(parts[2])
 	want, err2 := base64.RawStdEncoding.DecodeString(parts[3])
-	if err1 != nil || err2 != nil || len(want) == 0 {
+	if err1 != nil || err2 != nil || len(want) == 0 || len(want) > maxHashBytes || len(salt) > maxHashBytes {
 		return false
 	}
-	got := pbkdf2SHA256([]byte(password), salt, iter, len(want))
-	return subtle.ConstantTimeCompare(got, want) == 1
-}
-
-func pbkdf2SHA256(password, salt []byte, iter, keyLen int) []byte {
-	hLen := 32
-	blocks := (keyLen + hLen - 1) / hLen
-	out := make([]byte, 0, blocks*hLen)
-	buf := make([]byte, len(salt)+4)
-	copy(buf, salt)
-	for block := 1; block <= blocks; block++ {
-		binary.BigEndian.PutUint32(buf[len(salt):], uint32(block))
-		mac := hmac.New(sha256.New, password)
-		_, _ = mac.Write(buf)
-		u := mac.Sum(nil)
-		t := append([]byte(nil), u...)
-		for i := 1; i < iter; i++ {
-			mac = hmac.New(sha256.New, password)
-			_, _ = mac.Write(u)
-			u = mac.Sum(nil)
-			for j := range t {
-				t[j] ^= u[j]
-			}
-		}
-		out = append(out, t...)
+	got, err := pbkdf2.Key(sha256.New, password, salt, iter, len(want))
+	if err != nil {
+		return false
 	}
-	return out[:keyLen]
+	return subtle.ConstantTimeCompare(got, want) == 1
 }

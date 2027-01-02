@@ -100,7 +100,7 @@ def main():
         "generated_at": started,
         "finished_at": datetime.now(timezone.utc).isoformat(),
         "product": "zyvor-fleet",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "host": os.uname().sysname if hasattr(os, "uname") else "unknown",
         "results": results,
         "software_pass": all(r["status"] == "pass" for r in results if r["status"] != "skip"),

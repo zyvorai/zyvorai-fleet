@@ -49,8 +49,11 @@ jobs:
       id-token: write
     steps:
       - uses: actions/checkout@v7
+      # Only the binaries: docker/build-push-action in the container job uploads a *.dockerbuild build record as an
+      # artifact too, and it must not end up on the release.
       - uses: actions/download-artifact@v8
         with:
+          pattern: binaries-*
           path: artifacts
       - name: Assemble dist and unified checksums
         run: |

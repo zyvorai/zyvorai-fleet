@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.4.0 — 2027-01-02
+
 ### Rollout controls round 3 (see docs/RESEARCH.md)
 
 - **Behaviour change:** creating a rollout whose sites belong to an unfinished rollout (running, scheduled, paused or pending approval, with overlapping time windows) now returns `409` with the conflicting rollouts. `conflictPolicy` selects `reject` (default), `supersede` (abort the older ones) or `allow` (previous behaviour). `retry` of a failed rollout is refused the same way. Plans report `conflicts`.

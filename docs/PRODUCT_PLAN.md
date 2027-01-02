@@ -6,7 +6,7 @@ hero:
 
 Fleet is the site lifecycle and desired-state coordination layer in the Zyvor ecosystem. It stays intentionally separate from Nodra's edge-data path and Fabric's private-cloud VM control plane.
 
-## v0.3.0 — current release
+## v0.3.0
 
 ### Fleet operations
 

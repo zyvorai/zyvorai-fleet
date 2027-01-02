@@ -1,6 +1,6 @@
 SHELL := /bin/sh
 BIN_DIR ?= bin
-VERSION ?= 0.3.0
+VERSION ?= 0.4.0
 
 .PHONY: all build test test-race vet fmt check web-check live-smoke qualify demo docker-up docker-down clean deploy-remote help ci status
 all: check build ## Format-check, vet, test, then build
